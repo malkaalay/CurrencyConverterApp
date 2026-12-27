@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7C0E3B52-4B0D-4E0A-9B57-2F1D6A8C3E41}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>CurrencyConverterApp</RootNamespace>
+    <AssemblyName>CurrencyConverterApp</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Models\DailyRates.cs" />
+    <Compile Include="Models\HistoryPoint.cs" />
+    <Compile Include="Models\HistoryStatistics.cs" />
+    <Compile Include="Models\ImportResult.cs" />
+    <Compile Include="Models\RateRow.cs" />
+    <Compile Include="Services\AppSession.cs" />
+    <Compile Include="Services\CurrencyConverter.cs" />
+    <Compile Include="Services\CurrencyNames.cs" />
+    <Compile Include="Services\FavoritesService.cs" />
+    <Compile Include="Services\HistoryService.cs" />
+    <Compile Include="Services\ICurrencyConverter.cs" />
+    <Compile Include="Services\IRateReader.cs" />
+    <Compile Include="Services\JsonRateReader.cs" />
+    <Compile Include="Services\LoginService.cs" />
+    <Compile Include="Services\RateArchive.cs" />
+    <Compile Include="Services\RateFileException.cs" />
+    <Compile Include="Services\RateFileReader.cs" />
+    <Compile Include="Services\TextFormat.cs" />
+    <Compile Include="Forms\ConverterPage.Designer.cs">
+      <DependentUpon>ConverterPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ConverterPage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FavoritesPage.Designer.cs">
+      <DependentUpon>FavoritesPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FavoritesPage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\HistoryPage.Designer.cs">
+      <DependentUpon>HistoryPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\HistoryPage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\HomePage.Designer.cs">
+      <DependentUpon>HomePage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\HomePage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\LoginForm.Designer.cs">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Messages.cs" />
+    <Compile Include="Forms\PageForm.Designer.cs">
+      <DependentUpon>PageForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PageForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PairChosenEventArgs.cs" />
+    <Compile Include="Forms\RatesPage.Designer.cs">
+      <DependentUpon>RatesPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\RatesPage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <Content Include="Data\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
